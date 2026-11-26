@@ -1,0 +1,390 @@
+//Задание 1.
+
+#include <iostream>
+#include <clocale>
+#include <string>
+using namespace std;
+class weapon {
+public:
+	std::string name;
+	float damage;
+	float weight;
+	weapon(string n, float d, float w) { //конструктор без параметров
+		name = n;
+		damage = d;
+		weight = w;
+	}
+	weapon() : weapon("лук", 35.9, 56) { //конструктор с параметрами
+	}
+};
+
+int main()
+{
+	setlocale(LC_ALL, "RUS");
+	weapon weap1("меч", 67, 12);
+	weapon weap2;
+
+	cout << "название оружия 1: " << weap1.name << " |" << " урон оружия 1: " << weap1.damage << " |" << "вес оружия 1: " << weap1.weight << "\n";
+	cout << "\n";
+	cout << "название оружия 2: " << weap2.name << " |" << " урон оружия 2: " << weap2.damage << " |" << "вес оружия 2: " << weap2.weight << "\n";
+	
+}
+
+//Задание 2.
+
+#include <iostream>
+#include <clocale>
+#include <string>
+using namespace std;
+class weapon {
+public:
+	std::string name;
+	float damage;
+	float weight;
+	
+	weapon(string n, float d, float w) { //конструктор без параметров
+		name = n;
+		damage = d;
+		weight = w;
+		
+	}
+	weapon() : weapon("лук", 35.9, 56) { //конструктор с параметрами
+	}
+	bool podh(int mx) {
+		return mx < weight;
+	}
+	float r(weapon& lol) {
+		return r(0) + lol.weight;
+	}
+	float r(float a) {
+		return a + weight;
+	}
+	~weapon() {
+		cout << "объект " << name << " уничтожается\n";
+		cout << "параметр " << damage << " уничтожается\n";
+		cout << "параметр " << weight << " уничтожается\n";
+		cout << "\n";
+	}
+
+};
+
+int main()
+{
+	setlocale(LC_ALL, "RUS");
+	weapon weap3("копье", 42.87, 33);
+	weapon* weap4 = new weapon("ружье", 12.8, 41.2);
+	weapon weap67;
+	
+	cout<<weap3.podh(5)<<endl;
+	cout << weap3.r(weap67) << endl;
+	cout << weap3.r(6) << endl;
+	
+	cout << "название оружия 3: " << weap3.name << " |" << " урон оружия 3: " << weap3.damage << " |" << " вес оружия 3: " << weap3.weight << "\n";
+	cout << "\n";
+	cout << "название оружия 4: " << weap4 -> name << " |" << " урон оружия 4: " << weap4 -> damage << " |" << " вес оружия 4: " << weap4 -> weight << "\n";
+	cout << "\n";
+	delete weap4;
+	
+}
+
+
+//Задание 3.
+
+//файл nya.h
+#pragma once
+#include <iostream>
+#include <string>
+using namespace std;
+class weapon {
+public:
+	std::string name;
+	float damage;
+	float weight;
+
+	weapon(string n, float d, float w);
+	weapon();
+	bool podh(int mx);
+	float r(weapon& lol);
+	float r(float a);
+	~weapon();
+};
+
+//файл mogg.cpp
+#include "nya.h"
+#include <iostream>
+#include <clocale>
+#include <string>
+
+using namespace std;
+
+weapon::weapon(string n, float d, float w) { //конструктор без параметров
+	name = n;
+	damage = d;
+	weight = w;
+
+}
+	weapon::weapon() : weapon("лук", 35.9, 56) { //конструктор с параметрами
+	}
+	bool weapon::podh(int mx) {
+		return mx < weight;
+	}
+	float weapon::r(weapon& lol) {
+		return r(0) + lol.weight;
+	}
+	float weapon::r(float a) {
+		return a + weight;
+	}
+	weapon::~weapon() {
+		cout << "объект " << name << " уничтожается\n";
+		cout << "параметр " << damage << " уничтожается\n";
+		cout << "параметр " << weight << " уничтожается\n";
+		cout << "\n";
+	};
+
+//файл Lab_4.cpp
+// Lab_4.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
+//
+
+#include <iostream>
+#include <clocale>
+#include <string>
+#include "nya.h"
+using namespace std;
+
+
+int main()
+{
+	setlocale(LC_ALL, "RUS");
+	weapon weap3("копье", 42.87, 33);
+	weapon* weap4 = new weapon("ружье", 12.8, 41.2);
+	weapon weap67;
+	
+	cout<<weap3.podh(5)<<endl;
+	cout << weap3.r(weap67) << endl;
+	cout << weap3.r(6) << endl;
+	
+	cout << "название оружия 3: " << weap3.name << " |" << " урон оружия 3: " << weap3.damage << " |" << " вес оружия 3: " << weap3.weight << "\n";
+	cout << "\n";
+	cout << "название оружия 4: " << weap4 -> name << " |" << " урон оружия 4: " << weap4 -> damage << " |" << " вес оружия 4: " << weap4 -> weight << "\n";
+	cout << "\n";
+	delete weap4;
+	
+}
+
+
+
+//Задание 4.
+
+//файл nya.h
+#pragma once
+#include <iostream>
+#include <string>
+using namespace std;
+class weapon {
+private:
+	std::string name;
+	float damage;
+	float weight;
+
+	friend class Characteristic;
+public:
+	weapon(string n, float d, float w);
+	weapon();
+	bool podh(int mx);
+	float r(weapon& lol);
+	float r(float a);
+	~weapon();
+	std::string getName();
+	float getDamage();
+	float getWeight();
+	void setDamage(float newDamage);
+};
+class Characteristic {
+public:
+	float power;
+	Characteristic(float p);
+	float getDamage(const weapon& weapon);
+};
+
+//файл mogg.cpp
+
+#include "nya.h"
+#include <iostream>
+#include <clocale>
+#include <string>
+
+using namespace std;
+
+weapon::weapon(string n, float d, float w) { //конструктор без параметров
+	name = n;
+	damage = d;
+	weight = w;
+
+}
+	weapon::weapon() : weapon("лук", 35.9, 56) { //конструктор с параметрами
+	}
+	bool weapon::podh(int mx) {
+		return mx < weight;
+	}
+	float weapon::r(weapon& lol) {
+		return r(0) + lol.weight;
+	}
+	float weapon::r(float a) {
+		return a + weight;
+	}
+	weapon::~weapon() {
+		cout << "объект " << name << " уничтожается\n";
+		cout << "параметр " << damage << " уничтожается\n";
+		cout << "параметр " << weight << " уничтожается\n";
+		cout << "\n";
+	}
+	string weapon::getName() {
+		return name;
+	}
+	float weapon::getDamage(){
+		return damage;
+		}
+	float weapon::getWeight() {
+		return weight;
+	}
+	void weapon::setDamage(float newDamage) {
+		damage = newDamage;
+	};;
+
+Characteristic::Characteristic(float p) {
+	power = p;
+}
+	float getDamage(const weapon& weapon) {
+		return power + weapon.damage;
+	}
+	
+#include "nya.h"
+#include <iostream>
+#include <clocale>
+#include <string>
+
+using namespace std;
+
+weapon::weapon(string n, float d, float w) { //конструктор без параметров
+	name = n;
+	damage = d;
+	weight = w;
+
+}
+	weapon::weapon() : weapon("лук", 35.9, 56) { //конструктор с параметрами
+	}
+	bool weapon::podh(int mx) {
+		return mx < weight;
+	}
+	float weapon::r(weapon& lol) {
+		return r(0) + lol.weight;
+	}
+	float weapon::r(float a) {
+		return a + weight;
+	}
+	weapon::~weapon() {
+		cout << "объект " << name << " уничтожается\n";
+		cout << "параметр " << damage << " уничтожается\n";
+		cout << "параметр " << weight << " уничтожается\n";
+		cout << "\n";
+	}
+	string weapon::getName() {
+		return name;
+	}
+	float weapon::getDamage(){
+		return damage;
+		}
+	float weapon::getWeight() {
+		return weight;
+	}
+	void weapon::setDamage(float newDamage) {
+		damage = newDamage;
+	};;
+
+Characteristic::Characteristic(float p) {
+	power = p;
+}
+	float getDamage(const weapon& weapon) {
+		return power + weapon.damage;
+	}
+
+//файл Lab_4.cpp
+// Lab_4.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
+//// Lab_4.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
+//
+
+#include <iostream>
+#include <clocale>
+#include <string>
+#include "nya.h"
+using namespace std;
+
+class MyMath {
+public:
+	static int callCount;
+
+	static double Add(double a, double b) {
+		callCount++;
+		return a + b;
+	}
+
+	static double Sub(double a, double b) {
+		callCount++;
+		return a - b;
+	}
+
+	static double Mult(double a, double b) {
+		callCount++;
+		return a * b;
+	}
+
+	static double Div(double a, double b) {
+		callCount++;
+		return a / b;
+	}
+};
+
+int MyMath::callCount = 0;
+
+
+int main()
+{
+	setlocale(LC_ALL, "RUS");
+	weapon weap3("копье", 42.87, 33);
+	weapon* weap4 = new weapon("ружье", 12.8, 41.2);
+	weapon weap67;
+	
+	cout<<weap3.podh(5)<<endl;
+	cout << weap3.r(weap67) << endl;
+	cout << weap3.r(6) << endl;
+	
+	cout << "название оружия 3: " << weap3.getName() << " |" << " урон оружия 3: " << weap3.getDamage() << " |" << " вес оружия 3: " << weap3.getWeight() << "\n";
+	cout << "\n";
+	cout << "название оружия 4: " << weap4 ->getName() << " |" << " урон оружия 4: " << weap4 -> getDamage() << " |" << " вес оружия 4: " << weap4 -> getWeight() << "\n";
+	cout << "\n";
+	weap3.setDamage(3);
+	cout << weap3.getDamage()<< "\n";
+	cout << "\n";
+	delete weap4;
+
+	Characteristic hero(10);
+	std::cout << "Суммарный урон (power + damage): " << hero.GetDamage(weap3) << std::endl;
+
+
+	std::cout << "Add: " << MyMath::Add(10, 5) << std::endl;
+	std::cout << "Sub: " << MyMath::Sub(10, 5) << std::endl;
+	std::cout << "Mult: " << MyMath::Mult(10, 5) << std::endl;
+	std::cout << "Div: " << MyMath::Div(10, 5) << std::endl;
+
+
+	std::cout << "Количество использований MyMath: " << MyMath::callCount << std::endl;
+
+}
+	
+}
+
+
+	
+
+
+
