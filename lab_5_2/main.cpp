@@ -17,31 +17,34 @@ struct player {
         cout << id << " " << login << " " << password << endl;
     }
 };
-    
+
 
 template <typename lefttype, typename righttype>
 class Hands {
+private:
+    lefttype leftHand;
+    righttype rightHand;
 public:
-  Hands(lefttype left, righttype right) {
-    leftHand = left;
-    rightHand = right;
-  }
+    Hands(lefttype left, righttype right) {
+        leftHand = left;
+        rightHand = right;
+    }
 
-  lefttype getLeft() const {
-    return leftHand;
-  }
+    lefttype getLeft() const {
+        return leftHand;
+    }
 
-  righttype getRight() const {
-    return rightHand;
-  }
+    righttype getRight() const {
+        return rightHand;
+    }
 
-  void setLeft(leftyype left) {
-    leftHand = left;
-  }
+    void setLeft(lefttype left) {
+        leftHand = left;
+    }
 
-  void setRight(righttype right) {
-    rightHand = right;
-  }
+    void setRight(righttype right) {
+        rightHand = right;
+    }
 };
 
 int main()
@@ -57,7 +60,7 @@ int main()
     pl.id = 123456;
     pl.login = "lol";
     pl.password = "kek";
-    
+
     weap1.Attack();
     weap67.Attack();
     weap67.Attack();
@@ -70,9 +73,9 @@ int main()
     cout << playerHands.getLeft().getName() << endl;
     cout << endl;
 
-    Hands<int, int> newHands(101, 205);
-    cout << "ID правой " << newHands.getLeft() << " ID левой" << newHands.getRight() << endl;
+    Hands<int, int> newHands(567, 123);
+    cout << "ID левой " << newHands.getLeft() << " ID правой" << newHands.getRight() << endl;
 
-    newHands.setRight(999);
+    newHands.setRight(789);
     cout << " ID правой" << newHands.getRight() << std::endl;
 }
