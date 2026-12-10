@@ -61,4 +61,18 @@ int main()
     weap1.Attack();
     weap67.Attack();
     weap67.Attack();
+
+    Hands<magicweapon, onetimeweapon> playerHands(weap1, weap67);
+    cout << "левая рука" << playerHands.getLeft().getName() << endl;
+    cout << "правая рука" << playerHands.getRight().getName() << endl;
+
+    playerHands.setLeft(weap2);
+    cout << playerHands.getLeft().getName() << endl;
+    cout << endl;
+
+    Hands<int, int> newHands(101, 205);
+    cout << "ID правой " << newHands.getLeft() << " ID левой" << newHands.getRight() << endl;
+
+    newHands.setRight(999);
+    cout << " ID правой" << newHands.getRight() << std::endl;
 }
