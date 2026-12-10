@@ -1,4 +1,4 @@
-﻿//файл Lab_4.cpp
+//файл Lab_4.cpp
 
 #include <iostream>
 #include <clocale>
@@ -19,7 +19,30 @@ struct player {
 };
     
 
+template <typename lefttype, typename righttype>
+class Hands {
+public:
+  Hands(lefttype left, righttype right) {
+    leftHand = left;
+    rightHand = right;
+  }
 
+  lefttype getLeft() const {
+    return leftHand;
+  }
+
+  righttype getRight() const {
+    return rightHand;
+  }
+
+  void setLeft(leftyype left) {
+    leftHand = left;
+  }
+
+  void setRight(righttype right) {
+    rightHand = right;
+  }
+};
 
 int main()
 {
